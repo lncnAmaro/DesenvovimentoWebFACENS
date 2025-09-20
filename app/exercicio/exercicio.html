@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Notícias da Semana</h1>
+    <ul>
+        @for (item of noticias; track $index) {
+            <li><h2>{{item.titulo}}</h2></li>
+            <li><p>Autor: {{item.autor}}</p></li>
+            <li><p>Data: {{item.data}}</p></li>
+            <li>{{item.conteudo}}</li>
+            <li><p>Número de curtidas:</p>{{item.curtidas}}</li>
+            <button (click)="incrementar($index)">{{ item.like ? '🖤 Curtido' : '❤️ Curtir' }}</button>
+            <li><p>Comentários:</p>
+                <input [(ngModel)]="noticias[$index].comentarios" (keyup.enter)="adicionarItem($index)">
+                <ul> @for (item of comentarios; track $index) {<li>{{item}}</li>}</ul>
+            </li>
+        }
+    </ul>
+</body>
+</html>
